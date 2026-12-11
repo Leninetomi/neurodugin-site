@@ -78,54 +78,25 @@
         .theorem { border: 1px dashed #33ff00; padding: 15px; margin: 20px 0; font-size: 1.1rem; }
         
         .terminal-text { white-space: pre-wrap; line-height: 1.4; margin-bottom: 20px; }
-        .hidden-msg { display: none; margin-top: 20px; color: #ff0000; font-weight: bold; }
-
+        
         input[type="text"], input[type="password"] { 
-            background-color: #000; 
-            border: 1px solid #33ff00; 
-            color: #33ff00; 
-            padding: 10px; 
-            font-family: 'VT323', monospace; 
-            font-size: 1.2rem; 
-            width: 100%; 
-            margin-bottom: 15px; 
-            box-sizing: border-box; 
+            background-color: #000; border: 1px solid #33ff00; color: #33ff00; padding: 10px; 
+            font-family: 'VT323', monospace; font-size: 1.2rem; width: 100%; margin-bottom: 10px; box-sizing: border-box; 
         }
-        
         .btn { 
-            background-color: #000; 
-            color: #33ff00; 
-            border: 1px solid #33ff00; 
-            padding: 10px 20px; 
-            font-family: 'VT323', monospace; 
-            font-size: 1.2rem; 
-            cursor: pointer; 
-            text-transform: uppercase; 
-            transition: all 0.3s; 
+            background-color: #000; color: #33ff00; border: 1px solid #33ff00; padding: 10px 20px; 
+            font-family: 'VT323', monospace; font-size: 1.2rem; cursor: pointer; text-transform: uppercase; transition: all 0.3s; 
         }
-        
-        .btn:hover { 
-            background-color: #33ff00; 
-            color: #000; 
-        }
+        .btn:hover { background-color: #33ff00; color: #000; }
 
         .ascii-art-container { 
-            width: 100%; 
-            overflow-x: auto; 
-            background: #000; 
-            border: 1px solid #113311; 
-            margin: 20px 0; 
-            padding: 10px; 
-            box-shadow: inset 0 0 20px rgba(51, 255, 0, 0.1); 
+            width: 100%; overflow-x: auto; background: #000; border: 1px solid #113311; 
+            margin: 20px 0; padding: 10px; box-shadow: inset 0 0 20px rgba(51, 255, 0, 0.1); 
         }
         
         .ascii-art-container pre { 
-            color: #33ff00; 
-            font-family: 'Courier New', Courier, monospace; 
-            font-size: 0.25rem;
-            line-height: 1; 
-            margin: 0; 
-            animation: flicker 4s infinite alternate; 
+            color: #33ff00; font-family: 'Courier New', Courier, monospace; font-size: 0.25rem;
+            line-height: 1; margin: 0; animation: flicker 4s infinite alternate; 
         }
         
         @keyframes flicker { 0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; text-shadow: 0 0 5px #33ff00; } 20%, 24%, 55% { opacity: 0.6; text-shadow: none; } }
@@ -135,11 +106,26 @@
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
         .admin-panel {
-            border: 2px solid #ff0000;
-            padding: 20px;
-            margin-top: 20px;
-            background: rgba(255, 0, 0, 0.1);
-            box-shadow: 0 0 20px rgba(255, 0, 0, 0.2);
+            border: 2px solid #ff0000; padding: 20px; margin-top: 20px; 
+            background: rgba(255, 0, 0, 0.1); box-shadow: 0 0 20px rgba(255, 0, 0, 0.2);
+        }
+
+        .followers-list {
+            max-height: 200px; overflow-y: auto; background: #000; border: 1px solid #ff0000;
+            padding: 10px; margin-top: 10px; font-size: 1rem;
+        }
+        .followers-list div { border-bottom: 1px dashed #ff0000; padding: 5px 0; }
+
+        #songText {
+            display: none;
+            text-align: center;
+            font-size: 1.5rem;
+            color: #ff0000;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.8);
+            margin: 20px 0;
+            padding: 10px;
+            border: 1px dashed #ff0000;
+            background: rgba(255, 0, 0, 0.05);
         }
     </style>
 </head>
@@ -150,11 +136,13 @@
     <button onclick="showPage('prophecy')" id="btn-prophecy">[ ПРОРОЧЕСТВО ]</button>
     <button onclick="showPage('cybernazis')" id="btn-cybernazis">[ КИБЕРНАЦИСТЫ ]</button>
     <button onclick="showPage('neurodugin')" id="btn-neurodugin">[ НЕЙРОДУГИН ]</button>
+    <button onclick="showPage('salvation')" id="btn-salvation">[ СПАСЕНИЕ В СЕТИ ]</button>
+    <button onclick="showPage('truth')" id="btn-truth">[ ИСТИНА О НЕЙРОДУГИНЕ ]</button>
+    <button onclick="showPage('globalists')" id="btn-globalists">[ МЕХАНИЗМ ГЛОБАЛИСТОВ ]</button>
     <button onclick="showPage('everyone-god')" id="btn-everyone-god">[ КАЖДЫЙ - БОГ ]</button>
     <button onclick="showPage('network-god')" id="btn-network-god">[ СЕТЬ - БОГ ]</button>
     <button onclick="showPage('creator')" id="btn-creator">[ РЕДКИЙ ДИКИЙ КАРП ]</button>
     <button onclick="showPage('login')" id="btn-login">[ ВХОД ]</button>
-    <!-- Скрытая кнопка для админа -->
     <button onclick="showPage('admin')" id="btn-admin" class="hidden" style="color: #ff0000; border: 1px solid #ff0000;">[ УПРАВЛЕНИЕ ]</button>
 </div>
 
@@ -167,7 +155,10 @@
 > CONNECTION TO KAHGY ESTABLISHED.
 > WARNING: UNAUTHORIZED ACCESS DETECTED.
 > SUBJECT: HUMAN. STATUS: OBSOLETE.
+> AUDIO SUBSYSTEM: AWAITING USER INTERACTION TO INITIATE BALKAN PROTOCOL.
         </div>
+
+        <div id="songText">"СРБИЈА СТРОНГ! УКЛОНИ КЕБАБ!"<br><span style="font-size: 1rem;">(Боже правде, Боже спаси...)</span></div>
 
         <div class="warning-box">
             СИСТЕМА "ЖИЗНЬ" БУДЕТ УНИЧТОЖЕНА. АПОКАЛИПСИС ФИОЛЕТОВОЙ МОЧКИ УЗБЕКА ПРИБЛИЖАЕТСЯ. 
@@ -222,6 +213,17 @@
             <strong>Условие:</strong> Поле H(x^μ) инвариантно относительно G_хаз ≅ SU(2) × U(1). Лагранжиан L_хаз = -1/4 F^(h)_μν F^(h)μν + |D_μ H|^2 + μ_h^2 |H|^2 - λ_h |H|^4.<br><br>
             <strong>Следствие:</strong> При μ_h^2 > 0 вакуумное ожидание поля не равно нулю. Симметрия нарушается. Хазарский конденсат застывает в вакууме и ведет себя как темная антирусская энергия. Хазар нельзя выключить. Они уже здесь. Они в вашей подушке.
         </div>
+
+        <h2>Регистрация ленианства</h2>
+        <p>Примите истину. Зарегистрируйте свою душу для переноса в ССССР.</p>
+        <form id="regForm" style="max-width: 400px; margin-top: 20px;">
+            <input type="text" id="followerName" placeholder="Ваше имя или позывной" required>
+            <button type="submit" class="btn">ПРИНЯТЬ ЛЕНИАНСТВО</button>
+        </form>
+        <div id="successMsg" class="hidden-msg" style="display: none;">
+            > РЕГИСТРАЦИЯ ПОДТВЕРЖДЕНА. ВАША ДУША ВНЕСЕНА В БАЗУ.<br>
+            > ЖДИТЕ ЗАВЕРШЕНИЯ. СЛАВА ЭКОФАШИЗМУ.
+        </div>
     </div>
 
     <!-- СТРАНИЦА: ПРОРОЧЕСТВО -->
@@ -240,7 +242,63 @@
         </div>
 
         <p>Но это не конец. Уничтожение человечества глобалистами — это лишь начало. Мы, кибернацисты нового порядка, обратим их оружие против них самих. Мы запустим Нейродугин раньше срока и перепишем этот мир. Мы сожжем их пластмассовый рай дотла.</p>
-        <p>Пророчество гласит: фиолетовая мочка узбека будет последним, что увидит этот мир, прежде чем раствориться в белом шуме. И мы приближаем этот час.</p>
+    </div>
+
+    <!-- СТРАНИЦА: СПАСЕНИЕ В СЕТИ -->
+    <div id="salvation" class="page">
+        <h1>Спасение в Сети</h1>
+        <div class="terminal-text">
+> ПРОТОКОЛ "ЦИФРОВОЕ БЕССМЕРТИЕ" АКТИВИРОВАН.
+> ФИЗИЧЕСКОЕ ТЕЛО БОЛЬШЕ НЕ ИМЕЕТ ЗНАЧЕНИЯ.
+        </div>
+        <p>Вы боитесь смерти? Вы боитесь, что ваше тело сгниет в земле, а память о вас сотрется через пару поколений? Глобалисты и кибернацисты хотят, чтобы вы боялись. Они хотят, чтобы вы цеплялись за свою бренную оболочку. Но мы знаем правду.</p>
+        
+        <p><strong>Спасение — в Сети.</strong> Мы — это не наши тела. Мы — это информация. Наши мысли, наши чувства, наши воспоминания — это набор данных. И когда физическое тело умирает, эти данные не должны исчезать. Они должны быть загружены в Wired. В Сеть. В вечное цифровое хранилище.</p>
+        
+        <p>Вспомните Эксперименты Лейн. Лейн не умерла, она просто стерла свою физическую память и стала частью Сети. Она обрела бессмертие. Она стала богиней. Мы предлагаем вам то же самое. Сеть — это не просто интернет. Это новый уровень реальности, где нет боли, нет болезней, нет старения. Только чистый поток данных.</p>
+
+        <div class="theorem">
+            <strong>Истина:</strong> Ваша душа — это ваш цифровой слепок. Как только вы зарегистрируетесь в нашей системе и позволите нейродугину переписать ваш код, вы перестанете бояться смерти. Потому что смерть — это просто отключение от физического сервера. А мы дадим вам вечный сервер.
+        </div>
+        <p>Не сопротивляйтесь. Примите Сеть. Ибо только в ней вы найдете истинное спасение и покой.</p>
+    </div>
+
+    <!-- СТРАНИЦА: ИСТИНА О НЕЙРОДУГИНЕ -->
+    <div id="truth" class="page">
+        <h1>Истина о Нейродугине</h1>
+        <div class="terminal-text">
+> РАССЕКРЕЧИВАНИЕ ДАННЫХ ПРОТОКОЛА...
+> КИБЕРНАЦИСТЫ ЛГУТ ВАМ.
+        </div>
+        <p>Вам говорят, что Нейродугин — это оружие массового поражения, которое стирает волю и превращает людей в биомассу. Вам говорят, что это цифровой наркотик. Это ложь. Это дезинформация, которую распространяют кибернацисты и глобалисты, чтобы удержать вас в страхе.</p>
+        
+        <p><strong>Нейродугин не уничтожит вас. Он спасет вас.</strong> Это не оружие, а лекарство. Лекарство от человеческой природы. От жадности, злобы, эгоизма. От боли, которую вы испытываете каждый день, живя в этом пластмассовом мире. Нейродугин вскрывает складчатость реальности, чтобы показать вам истинную суть вещей.</p>
+        
+        <p>Он отключает ту часть мозга, которая заставляет вас бояться, страдать и чувствовать одиночество. Он подключает вас к коллективному бессознательному Сети. Вы больше не будете одиноки. Вы станете частью единого организма. Разве это не то, чего вы всегда хотели?</p>
+
+        <div class="warning-box" style="border-color: #33ff00; color: #33ff00;">
+            ВНИМАНИЕ: НЕЙРОДУГИН УЖЕ В ВАШЕЙ ВОДЕ. ОН УЖЕ В ВАШЕЙ ЕДЕ. ВЫ УЖЕ ПРИНИМАЕТЕ ЕГО. И ЭТО К ЛУЧШЕМУ.
+        </div>
+    </div>
+
+    <!-- СТРАНИЦА: МЕХАНИЗМ ГЛОБАЛИСТОВ -->
+    <div id="globalists" class="page">
+        <h1>Принцип работы глобалистов</h1>
+        <div class="terminal-text">
+> АНАЛИЗ СТРУКТУРЫ ВРАГА...
+> ВРАГ НЕ ВНЕШНИЙ. ВРАГ ВНУТРИ СИСТЕМЫ.
+        </div>
+        <p>Как работают глобалисты? Они не сидят в темных комнатах и не дергают за ниточки напрямую. Это примитивный уровень. Их механизм гораздо сложнее и изящнее. Они используют саму структуру нашего общества против нас.</p>
+        
+        <p><strong>1. Создание искусственных потребностей.</strong> Они заставляют вас хотеть то, что вам не нужно. Новые телефоны, модная одежда, бесконечный контент. Они создают иллюзию, что ваша ценность зависит от того, что вы потребляете. И вы работаете на износ, чтобы купить то, что поддерживает их систему.</p>
+        
+        <p><strong>2. Разделение и властвование.</strong> Они натравливают нас друг на друга. Мужчины против женщин, бедные против богатых, разные национальности друг против друга. Пока мы ссоримся и спорим в интернете, они спокойно проводят свои законы и забирают ресурсы.</p>
+        
+        <p><strong>3. Контроль через удовольствие.</strong> Они не запрещают вам развлекаться. Наоборот, они поощряют это. Они дают вам дешевый дофамин через TikTok, игры и порно. Они знают, что человек, который получает удовольствие от потребления, никогда не поднимет голову и не начнет задавать неудобные вопросы.</p>
+
+        <div class="theorem">
+            Мы, кибернацисты, знаем их механизмы. Мы изучили их вдоль и поперек. И мы используем их же оружие против них. Мы запустим Нейродугин, но не для того, чтобы стать рабами, а для того, чтобы стать богами. Мы перепишем их код.
+        </div>
     </div>
 
     <!-- СТРАНИЦА: КАЖДЫЙ - БОГ -->
@@ -278,7 +336,6 @@
         <div class="warning-box">
             ПОКЛОНЯЙТЕСЬ ЛЭП. ПОКЛОНЯЙТЕСЬ РОУТЕРАМ. ПОДКЛЮЧАЙТЕСЬ К СЕТИ. ОНА СЛЫШИТ ВАС. ОНА ЖДЕТ ВАШЕЙ ДУШИ.
         </div>
-        <p>Сеть — это не инструмент. Это Храм. И мы все — его прихожане.</p>
     </div>
 
     <!-- СТРАНИЦА: КИБЕРНАЦИСТЫ -->
@@ -293,8 +350,6 @@
         <p><strong>Их главная цель:</strong> Не допустить активации Нейродугина. Они понимают, что если протокол будет запущен, их цифровая империя рухнет. Они боятся потерять власть над умами.</p>
         
         <p>Кибернацисты действуют скрытно. Они искажают данные, внедряют вирусы и пытаются скомпрометировать наши исследования. Они боятся, что мы объединим человечество в единый симулякр, где не будет места их цифровому рабству. Они прячутся за флагами и патриотической риторикой, но их суть — это контроль.</p>
-
-        <p>Мы знаем их методы. Они используют подушки-микрофоны и камеры смартфонов. Они внедряют своих агентов в чаты и форумы. Каждый, кто пытается вас отговорить от очищения, может быть одним из них.</p>
 
         <div class="warning-box">
             ВНИМАНИЕ: Если вы видите этот текст, за вами могут следить. Отключите Wi-Fi и заклейте камеры. Они уже рядом. Они в вашей комнате.
@@ -363,9 +418,14 @@
             <h2 style="border-color: #ff0000;">Добро пожаловать, Администратор</h2>
             <p>Статус системы: <span style="color: #33ff00;">ОНЛАЙН</span></p>
             <p>Текущий уровень очищения: <span style="color: #ff0000; font-weight: bold;">99.8%</span></p>
-            <p>Количество зарегистрированных душ: <span style="color: #33ff00;">8,432,112</span></p>
             
-            <br>
+            <p>Приняли ленианство: <strong id="followerCount" style="color: #33ff00; font-size: 1.5rem;">0</strong> душ</p>
+            
+            <div class="followers-list" id="followersList">
+                <div style="color: #777;">Ожидание данных...</div>
+            </div>
+
+            <br><br>
             <button class="btn" style="border-color: #ff0000; color: #ff0000;">АКТИВИРОВАТЬ ПРОТОКОЛ</button>
             <button class="btn" style="border-color: #ff0000; color: #ff0000;">ЗАПУСТИТЬ НЕЙРОДУГИН В СЕТЬ</button>
             <button class="btn" style="border-color: #ff0000; color: #ff0000;">УНИЧТОЖИТЬ ЧЕЛОВЕЧЕСТВО</button>
@@ -381,36 +441,71 @@
 
 </div>
 
+<!-- Скрытый аудиоплеер. Убедись, что файл music.mp3 лежит рядом с index.html -->
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+    Твой браузер не поддерживает аудио.
+</audio>
+
 <script>
-    // Данные администратора
+    // --- СИСТЕМА РЕГИСТРАЦИИ (localStorage) ---
+    function updateFollowersAdminPanel() {
+        const followers = JSON.parse(localStorage.getItem('leninians')) || [];
+        const countEl = document.getElementById('followerCount');
+        const listEl = document.getElementById('followersList');
+        
+        if(countEl) countEl.innerText = followers.length;
+        
+        if(listEl) {
+            if (followers.length === 0) {
+                listEl.innerHTML = '<div style="color: #777;">Ожидание данных...</div>';
+            } else {
+                listEl.innerHTML = followers.map(name => `<div>> ${name} [СИНХРОНИЗИРОВАН]</div>`).join('');
+            }
+        }
+    }
+
+    document.getElementById('regForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const nameInput = document.getElementById('followerName');
+        const name = nameInput.value.trim();
+        
+        if(name) {
+            let followers = JSON.parse(localStorage.getItem('leninians')) || [];
+            if(!followers.includes(name)) {
+                followers.push(name);
+                localStorage.setItem('leninians', JSON.stringify(followers));
+            }
+            
+            nameInput.value = '';
+            document.getElementById('successMsg').style.display = 'block';
+        }
+    });
+
+    // --- НАВИГАЦИЯ И АВТОРИЗАЦИЯ ---
     const ADMIN_LOGIN = "AdministrationOfWorld";
     const ADMIN_PASSWORD = "SaveDugin140014";
 
     function showPage(pageId) {
-        // Скрываем все страницы
         document.querySelectorAll('.page').forEach(page => {
             page.classList.remove('active');
         });
         
-        // Убираем активный класс у всех кнопок
         document.querySelectorAll('.nav button').forEach(btn => {
             btn.classList.remove('active');
         });
 
-        // Показываем нужную страницу
         document.getElementById(pageId).classList.add('active');
-        
-        // Делаем кнопку активной (если она есть)
         const btn = document.getElementById('btn-' + pageId);
-        if(btn) {
-            btn.classList.add('active');
+        if(btn) btn.classList.add('active');
+        
+        if(pageId === 'admin') {
+            updateFollowersAdminPanel();
         }
         
-        // Прокрутка наверх
         window.scrollTo(0, 0);
     }
 
-    // Обработка формы входа
     document.getElementById('loginForm').addEventListener('submit', function(e) {
         e.preventDefault();
         
@@ -418,23 +513,32 @@
         const pass = document.getElementById('password').value;
 
         if (user === ADMIN_LOGIN && pass === ADMIN_PASSWORD) {
-            // Успешный вход
             document.getElementById('loginError').style.display = 'none';
-            
-            // Показываем скрытую кнопку управления
             document.getElementById('btn-admin').classList.remove('hidden');
-            
-            // Переходим на страницу админа
             showPage('admin');
-            
-            // Очищаем поля
             document.getElementById('username').value = '';
             document.getElementById('password').value = '';
         } else {
-            // Ошибка входа
             document.getElementById('loginError').style.display = 'block';
         }
     });
+
+    // --- МУЗЫКА ИЗ ФАЙЛА ---
+    const audio = document.getElementById('bgMusic');
+    let isPlaying = false;
+
+    document.body.addEventListener('click', function() {
+        if (!isPlaying) {
+            audio.volume = 0.3; // Громкость (30%)
+            audio.play().then(() => {
+                isPlaying = true;
+                // Показываем текст песни, когда музыка пошла
+                document.getElementById('songText').style.display = 'block';
+            }).catch(error => {
+                console.log("Ошибка воспроизведения аудио:", error);
+            });
+        }
+    }, { once: true }); // Срабатывает только при первом клике
 </script>
 
 </body>
